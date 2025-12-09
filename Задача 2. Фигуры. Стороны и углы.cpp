@@ -1,180 +1,147 @@
 ﻿// Задача 2. Фигуры. Стороны и углы.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
 //
-
+ 
 #include <iostream>
 
-class Triangle
-{
-	int a{ 0 };
-	int b{ 0 };
-	int c{ 0 };
-	int A{ 0 };
-	int B{ 0 };
-	int C{ 0 };
+class Figure {
 public:
-	void setTriangle()
-	{
-		std::cout << "Enter size a: ";
-		std::cin >> a;
-		this -> a = a;
-		std::cout << "Enter size b: ";
-		std::cin >> b;
-		this -> b = b;
-		std::cout << "Enter size c: ";
-		std::cin >> c;
-		this -> c = c;
-		std::cout << "Enter corner A: ";
-		std::cin >> A;
-		this-> A = A;
-		std::cout << "Enter corner B: ";
-		std::cin >> B;
-		this -> B = B;
-		std::cout << "Enter corner C: ";
-		std::cin >> C;
-		this -> C = C;
-	}
-	void metodTriangle()
-	{
-		if (C == 90) std::cout << "right-angled triangle:" << std::endl;
-		else if ((a == b == c) && (A == 60) && (B == 60) && (C == 60)) std::cout << "equilateral triangle:" << std::endl;
-		     else if ((a == c) && (A == C)) std::cout << "isosceles triangle:" << std::endl;
-		          else std::cout << "triangle:" << std::endl;
-		std::cout << "Sides: " << "a = " << a << " b = " << b << " c = " << c << std::endl;
-		std::cout << "Corners:: " << "A = " << A << " B = " << B << " C = " << C << std::endl;
-	}
-	Triangle()
-	{
-	};
-	Triangle (int a, int b, int c, int A, int B, int C) 
-	{
-		this -> a = a;
-		this -> b = b;
-		this -> c = c;
-		this -> A = A;
-		this -> B = B;
-		this -> C = C;
-	};
+	virtual void print_details() const = 0; 
+	virtual ~Figure() {} 
 };
 
-class Quadrilateral
-{
-	int a{ 0 };
-	int b{ 0 };
-	int c{ 0 };
-	int d{ 0 };
-	int A{ 0 };
-	int B{ 0 };
-	int C{ 0 };
-	int D{ 0 };
+void print_info(const Figure* figure) {
+	if (figure) {
+		figure->print_details();
+		std::cout << std::endl;
+	}
+	else {
+		std::cout << "Mistake: the pointer to the shape is equal to nullptr" << std::endl;
+	}
+}
+
+class Triangle : public Figure {
+private:
+	int sideA;
+	int sideB;
+	int sideC;
+	int cornerA;
+	int cornerB;
+	int cornerC;
+	std::string NameTriangle;
 public:
-	void method()
+	Triangle(int a, int b, int c, int A, int B, int C) // : sideA, sideB, sideC, conorA, conorB, conorC{};
 	{
-	//	public_method2();
+		this->sideA = a;
+		this->sideB = b;
+		this->sideC = c;
+		this->cornerA = A;
+		this->cornerB = B;
+		this->cornerC = C;
+	}; 
+	void setNameTriangle()
+	{
+		if (cornerC == 90) NameTriangle = "right-angled triangle:";
+		else if ((sideA == sideB == sideC) && (cornerA == 60) && (cornerB == 60) && (cornerC == 60)) NameTriangle = "equilateral triangle:";
+		else if ((sideA == sideC) && (cornerA == cornerC)) NameTriangle = "isosceles triangle:";
+		else NameTriangle = "triangle:";
 	}
-	void setQuadrilateral()
-	{
-		std::cout << "Enter size a: ";
-		std::cin >> a;
-		this -> a = a;
-		std::cout << "Enter size b: ";
-		std::cin >> b;
-		this -> b = b;
-		std::cout << "Enter size c: ";
-		std::cin >> c;
-		this -> c = c;
-		std::cout << "Enter size d: ";
-		std::cin >> d;
-		this -> d = d;
-		std::cout << "Enter corner A: ";
-		std::cin >> A;
-		this -> A = A;
-		std::cout << "Enter corner B: ";
-		std::cin >> B;
-		this -> B = B;
-		std::cout << "Enter corner C: ";
-		std::cin >> C;
-		this -> C = C;
-		std::cout << "Enter corner D: ";
-		std::cin >> D;
-		this -> D = D;
+	void print_details() const override {
+		std::cout << NameTriangle << std::endl;
+		std::cout << "Sides: a =" << sideA << " b = " << sideB << " c = " << sideC << std::endl;
+		std::cout << "Corners: a =" << cornerA << " b = " << cornerB << " c = " << cornerC << std::endl;
+
 	}
-	void metodQuadrilateral()
-	{
-		if ((a == b == c == d) && (A == 90) && (B == 90) && (C == 90) && (D == 90)) std::cout << "square:" << std::endl;
-		else if ((a == c) && (b == d) && (A == 90) && (B == 90) && (C == 90) && (D == 90))  std::cout << "rectangle:" << std::endl;
-		     else if ((a == b == c == d) && (A == C) && (B == D)) std::cout << "rhomb:" << std::endl;
-		          else if ((a == c) && (b == d) && (A == C) && (B == D)) std::cout << "parallelogram:" << std::endl;
-		               else std::cout << "Quadrilateral:" << std::endl;
-		std::cout << "Sides: " << "a = " << a << " b = " << b << " c = " << c << " d = " << d << std::endl;
-		std::cout << "Corners:: " << "A = " << A << " B = " << B << " C = " << C << " D = " << D << std::endl;
-	}
-	Quadrilateral()
-	{
-	};
+};
+
+class Quadrilateral :public Figure
+{
+private:
+	int sideA;
+	int sideB;
+	int sideC;
+	int sideD;
+	int cornerA;
+	int cornerB;
+	int cornerC;
+	int cornerD;
+	std::string NameQuadrilateral;
+public:
 	Quadrilateral(int a, int b, int c, int d, int A, int B, int C, int D)
 	{
-		this -> a = a;
-		this -> b = b;
-		this -> c = c;
-		this -> d = d;
-		this -> A = A;
-		this -> B = B;
-		this -> C = C;
-		this -> D = D;
+		this->sideA = a;
+		this->sideB = b;
+		this->sideC = c;
+		this->sideD = d;
+		this->cornerA = A;
+		this->cornerB = B;
+		this->cornerC = C;
+		this->cornerD = D;
 	};
-};
 
-class Figure : public Triangle, Quadrilateral
-{
-	int F = 0;
-	int T = 3;
-	int Q = 4;
-public:
-	void print_info()
+	void setNameQuadrilateral()
 	{
-		int fSide;
-		std::cout << "Enter number of sides:" << std::endl;
-		std::cin >> fSide;
-	
-		if (fSide == F)
+		if ((cornerA == 90) && (cornerB == 90) && (cornerC == 90) && (cornerD == 90))
 		{
-			std::cout << "figure" << std::endl;
-		} else if (fSide == T)
-		{
-			public_method1();
-		} else if (fSide == Q)
-		{
-			public_method2();
+          if ((sideA == sideB) && (sideA == sideC) && (sideA == sideD)) NameQuadrilateral = "square:";
+		  else NameQuadrilateral = "rectangle:";
 		}
-		else std::cout << "figure is undefined" << std::endl;
+		else
+		{
+			if ((cornerA == cornerC) && (cornerB == cornerD))
+			{
+				if ((sideA == sideB) && (sideA == sideC) && (sideA == sideD)) NameQuadrilateral = "rhomb:";
+				else NameQuadrilateral = "parallelogram:";
+			}
+			else NameQuadrilateral = "Quadrilateral:";
+		}
 	}
-	Figure() {};
 
-protected:
-	void public_method1()
-	{
-		setTriangle();
-		metodTriangle();
+	void print_details() const override {
+		std::cout << NameQuadrilateral << std::endl;
+		std::cout << "Sides: " << "a = " << sideA << " b = " << sideB << " c = " << sideC << " d = " << sideD << std::endl;
+		std::cout << "Corners:: " << "A = " << cornerA << " B = " << cornerB << " C = " << cornerC << " D = " << cornerD << std::endl;
 	}
-	void public_method2()
-	{
-		setQuadrilateral();
-		metodQuadrilateral();
-	}
-	
 };
+ 
+int main() {
+	Triangle triangle(10,20,30,50,60,70);
+	triangle.setNameTriangle();
+	print_info(&triangle);
 
+	Triangle triangle1(10, 20, 30, 50, 60, 90);
+	triangle1.setNameTriangle();
+	print_info(&triangle1);
 
-int main(int argc, char** argv)
-{
-	Figure figure;
-	Figure* par_figure = &figure;
-	par_figure ->print_info();
+	Triangle triangle2(10, 20, 10, 50, 60, 50);
+	triangle2.setNameTriangle();
+	print_info(&triangle2);
+
+	Triangle triangle3(30, 30, 30, 60, 60, 60);
+	triangle3.setNameTriangle();
+	print_info(&triangle3);
+
+	Quadrilateral quadrilateral1(10, 20, 30, 40, 50, 60, 70, 80);
+	quadrilateral1.setNameQuadrilateral();
+	print_info(&quadrilateral1);
+
+	Quadrilateral quadrilateral2(10, 20, 10, 20, 90, 90, 90, 90);
+	quadrilateral2.setNameQuadrilateral();
+	print_info(&quadrilateral2);
+
+	Quadrilateral quadrilateral3(20, 20, 20, 20, 90, 90, 90, 90);
+	quadrilateral3.setNameQuadrilateral();
+	print_info(&quadrilateral3);
+
+	Quadrilateral quadrilateral4(20, 30, 20, 30, 30, 40, 30, 40);
+	quadrilateral4.setNameQuadrilateral();
+	print_info(&quadrilateral4);
+
+	Quadrilateral quadrilateral5(30, 30, 30, 30, 30, 40, 30, 40);
+	quadrilateral5.setNameQuadrilateral();
+	print_info(&quadrilateral5);
 
 	return EXIT_SUCCESS;
-};
-
-
+}
 
 // Запуск программы: CTRL+F5 или меню "Отладка" > "Запуск без отладки"
 // Отладка программы: F5 или меню "Отладка" > "Запустить отладку"
