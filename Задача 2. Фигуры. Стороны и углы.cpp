@@ -33,7 +33,7 @@ public:
 		std::cin >> C;
 		this -> C = C;
 	}
-	void metodTriangle()
+	void getTriangle()
 	{
 		if (C == 90) std::cout << "right-angled triangle:" << std::endl;
 		else if ((a == b == c) && (A == 60) && (B == 60) && (C == 60)) std::cout << "equilateral triangle:" << std::endl;
@@ -67,10 +67,7 @@ class Quadrilateral
 	int C{ 0 };
 	int D{ 0 };
 public:
-	void method()
-	{
-	//	public_method2();
-	}
+	
 	void setQuadrilateral()
 	{
 		std::cout << "Enter size a: ";
@@ -98,7 +95,7 @@ public:
 		std::cin >> D;
 		this -> D = D;
 	}
-	void metodQuadrilateral()
+	void getQuadrilateral()
 	{
 		if ((a == b == c == d) && (A == 90) && (B == 90) && (C == 90) && (D == 90)) std::cout << "square:" << std::endl;
 		else if ((a == c) && (b == d) && (A == 90) && (B == 90) && (C == 90) && (D == 90))  std::cout << "rectangle:" << std::endl;
@@ -130,36 +127,38 @@ class Figure : public Triangle, Quadrilateral
 	int T = 3;
 	int Q = 4;
 public:
-	void print_info()
+
+	void choosingShape()
 	{
 		int fSide;
 		std::cout << "Enter number of sides:" << std::endl;
 		std::cin >> fSide;
 	
+
 		if (fSide == F)
 		{
 			std::cout << "figure" << std::endl;
 		} else if (fSide == T)
 		{
-			public_method1();
+			choosingTriangle();
 		} else if (fSide == Q)
 		{
-			public_method2();
+			choosingQuadrilateral();
 		}
 		else std::cout << "figure is undefined" << std::endl;
 	}
 	Figure() {};
 
 protected:
-	void public_method1()
+	void choosingTriangle()
 	{
 		setTriangle();
-		metodTriangle();
+		getTriangle();
 	}
-	void public_method2()
+	void choosingQuadrilateral()
 	{
 		setQuadrilateral();
-		metodQuadrilateral();
+		getQuadrilateral();
 	}
 	
 };
@@ -168,8 +167,10 @@ protected:
 int main(int argc, char** argv)
 {
 	Figure figure;
+
 	Figure* par_figure = &figure;
-	par_figure ->print_info();
+	par_figure ->choosingShape();
+
 
 	return EXIT_SUCCESS;
 };
